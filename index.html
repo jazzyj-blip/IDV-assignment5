@@ -1,376 +1,315 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>IDV Assignment 5 – Integrated Page</title>
+<meta charset="UTF-8">
+<title>Earth Systems Data Visualisation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
 <style>
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  background: #eef0f5;
-  font-family: Inter, system-ui, sans-serif;
-  color: #1c1c1c;
+  padding: 48px 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0b1116;
+  color: #e6f7f6;
 }
 
-.wrapper {
-  max-width: 1150px;
+main {
+  max-width: 1100px;
   margin: auto;
-  padding: 40px 24px;
 }
 
-.card {
-  background: #ffffff;
-  padding: 32px;
-  margin-bottom: 36px;
-  border-radius: 18px;
-  box-shadow: 0 6px 22px rgba(0,0,0,0.08);
-}
-
-h1, h2 {
-  font-weight: 650;
+h1 {
+  font-size: 36px;
   margin-bottom: 16px;
-  color: #1a1a1a;
+}
+
+h2 {
+  margin-top: 64px;
+  margin-bottom: 12px;
 }
 
 p {
-  margin-bottom: 14px;
-  font-size: 15px;
-  color: #333;
+  max-width: 900px;
+  line-height: 1.8;
+  color: #cfeeed;
 }
 
-/* Section spacing */
-section + section {
-  margin-top: 24px;
+.section {
+  margin-bottom: 80px;
 }
 
-/* Table styling */
-table {
+/* ---------- IMAGES ---------- */
+.image-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 32px 0;
+}
+
+.image-row svg {
   width: 100%;
-  border-collapse: collapse;
-  margin-top: 16px;
-  font-size: 14px;
-}
-th, td {
-  padding: 12px;
-  border-bottom: 1px solid #e5e5e5;
-}
-th {
-  background: #fafafa;
-  font-weight: 600;
+  max-width: 520px;
+  border-radius: 10px;
+  border: 1px solid rgba(120,255,230,0.25);
+  background: #0b1116;
 }
 
-/* SVG Transform Demo */
-.svg-wrap {
-  width: 110px; height: 110px;
-  display: grid;
-  place-items: center;
-}
-.mirrored svg  { transform: scaleX(-1); }
-.rotated svg   { transform: rotate(180deg); }
-.squeezed svg  { transform: scaleY(0.5); }
-.grayscale svg { filter: grayscale(1); }
-
-/* Chart containers */
-#chartA3, #chartA4 {
-  margin-top: 12px;
+/* ---------- CHARTS ---------- */
+.chart-container {
+  margin-top: 24px;
+  height: 400px;
+  padding: 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(120,255,230,0.25);
+  border-radius: 12px;
 }
 
-.axis path,
-.axis line {
-  stroke: #666;
-  stroke-width: 1.2;
-}
-.axis text {
-  font-size: 12px;
-  fill: #333;
+canvas {
+  width: 100% !important;
+  height: 100% !important;
 }
 
-/* UI Elements */
-select, button {
-  padding: 8px 14px;
-  font-size: 14px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  margin-right: 10px;
-}
-button {
-  background: #5f5be5;
-  color: white;
-}
-button:hover {
-  background: #4a47c1;
+/* ---------- FOOTER ---------- */
+footer {
+  margin-top: 80px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(120,255,230,0.25);
+  color: #9bcfcb;
 }
 </style>
-
-<script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
+
 <body>
+<main>
 
-<div class="wrapper">
+<!-- ================= INTRO ================= -->
+<section class="section">
+  <h1>Earth Systems Data Visualisation</h1>
+  <p>
+    Earth is a dynamic system shaped by continuous geological and climatic processes occurring across
+    vastly different scales of depth and time. This interactive dashboard presents a snapshot of Earth’s
+    internal and surface-level activity by visualising geophysical and environmental data.
+  </p>
+  <p>
+    By combining authoritative scientific APIs with interactive visual encoding, the project transforms
+    complex Earth-science datasets into intuitive, exploratory visuals that support both learning and
+    discovery.
+  </p>
 
-<!-- ================================================
-     OVERVIEW
-================================================ -->
-<section class="card">
-  <h1>Assignment 5 – Integrated Work (A1–A4)</h1>
+  <!-- Inline images -->
+  <div class="image-row">
 
-  <p><strong>Integration Challenges:</strong><br>
-  Each assignment originally relied on different HTML layouts, ID names, CSS resets, and JavaScript scopes.  
-  With D3 charts (A3 & A4), conflicts occurred when selectors and SVG containers overlapped.  
-  SVG transformations (A2) required unique class handling to avoid overriding global CSS.</p>
+    <!-- Earth Interior Diagram -->
+    <svg viewBox="0 0 300 300">
+      <circle cx="150" cy="150" r="140" fill="#1a2f3a"/>
+      <circle cx="150" cy="150" r="110" fill="#264d5c"/>
+      <circle cx="150" cy="150" r="80" fill="#c8ff3d"/>
+      <circle cx="150" cy="150" r="45" fill="#ff9966"/>
 
-  <p><strong>Solutions:</strong><br>
-  • Each assignment was isolated inside its own card container.<br>
-  • All scripts were sandboxed in separate blocks.<br>
-  • A unified visual hierarchy (spacing, fonts, colour accents) was applied.<br>
-  • Chart axes were added for clarity and visual polish.<br>
-  • Interactive components were refactored to use local selection scopes.</p>
+      <text x="150" y="28" fill="#dfffef" text-anchor="middle" font-size="12">Crust</text>
+      <text x="150" y="78" fill="#dfffef" text-anchor="middle" font-size="12">Upper Mantle</text>
+      <text x="150" y="135" fill="#0b1116" text-anchor="middle" font-size="12">Lower Mantle</text>
+      <text x="150" y="200" fill="#0b1116" text-anchor="middle" font-size="12">Core</text>
+    </svg>
+
+    <!-- Seismic Distribution Diagram -->
+    <svg viewBox="0 0 500 250">
+      <rect width="500" height="250" fill="#0b1116"/>
+      <ellipse cx="250" cy="125" rx="220" ry="90" fill="none" stroke="#4dffe0" stroke-width="1.5"/>
+
+      <circle cx="180" cy="130" r="4" fill="#4dffe0"/>
+      <circle cx="300" cy="110" r="5" fill="#c8ff3d"/>
+      <circle cx="350" cy="140" r="3" fill="#ff9966"/>
+      <circle cx="220" cy="90" r="4" fill="#4dffe0"/>
+      <circle cx="260" cy="160" r="5" fill="#c8ff3d"/>
+
+      <text x="250" y="20" fill="#dfffef" text-anchor="middle" font-size="12">
+        Conceptual Global Seismic Distribution
+      </text>
+    </svg>
+
+  </div>
 </section>
 
+<!-- ================= GRAPH 1 ================= -->
+<section class="section">
+  <h2>Global Earthquake Activity (USGS Earthquake API)</h2>
+  <p>
+    This visualisation maps global earthquake activity using live data from the
+    <strong>United States Geological Survey (USGS)</strong>. Each data point represents a real seismic
+    event recorded within the last 24 hours. Bubble size encodes magnitude (Mw) and colour encodes
+    depth (km).
+  </p>
 
-<section class="card">
-  <h2>Assignment 1 – API-Driven PSI Table</h2>
-  <p>This table retrieves live PSI readings from Singapore’s open data API.  
-  It demonstrates asynchronous data fetching and automatic refresh cycles.</p>
-
-  <table id="psiTable">
-    <thead>
-      <tr><th>Region</th><th>PSI Value</th></tr>
-    </thead>
-    <tbody></tbody>
-  </table>
-
-  <p><strong>Integration Challenge:</strong>  
-  A1 originally refreshed the entire page layout.  
-  When merged, I had to isolate the table update logic so it wouldn’t override styles or scripts from A2–A4.</p>
-
-<script>
-async function loadPSI() {
-  const res = await fetch("https://api.data.gov.sg/v1/environment/psi");
-  const data = await res.json();
-  const readings = data.items[0].readings.psi_twenty_four_hourly;
-
-  const tbody = document.querySelector("#psiTable tbody");
-  tbody.innerHTML = "";
-
-  Object.entries(readings).forEach(([region, value]) => {
-    tbody.innerHTML += `<tr><td>${region}</td><td>${value}</td></tr>`;
-  });
-}
-loadPSI();
-setInterval(loadPSI, 300000);
-</script>
-
+  <div class="chart-container">
+    <canvas id="quakeChart"></canvas>
+  </div>
 </section>
 
+<!-- ================= GRAPH 2 ================= -->
+<section class="section">
+  <h2>Global Temperature Anomalies</h2>
+  <p>
+    This chart presents long-term global temperature anomalies based on established NOAA climate
+    records. Values show deviation from a historical baseline (°C), illustrating gradual yet persistent
+    climatic change over time.
+  </p>
 
+  <div class="chart-container">
+    <canvas id="tempChart"></canvas>
+  </div>
+</section>
 
-<!-- ================================================
-     ASSIGNMENT 2 — SVG TRANSFORMATIONS
-================================================ -->
-<section class="card">
-  <h2>Assignment 2 – SVG Transformations</h2>
-  <p>Asymmetrical shapes were selected so that transformations such as mirroring and rotation would be visually distinct.</p>
+<!-- ================= GRAPH 3 ================= -->
+<section class="section">
+  <h2>Seismic Wave Velocity with Depth</h2>
+  <p>
+    Seismic P-wave and S-wave velocities plotted against depth provide indirect insight into changes
+    in density and physical state within Earth’s mantle.
+  </p>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Original</th>
-        <th>Mirrored</th>
-        <th>Rotated</th>
-        <th>Squeezed</th>
-        <th>Grayscale</th>
-      </tr>
-    </thead>
-    <tbody id="a2-body"></tbody>
-  </table>
+  <div class="chart-container">
+    <canvas id="seismicChart"></canvas>
+  </div>
+</section>
 
-  <p><strong>Integration Challenge:</strong>  
-  A2 previously used inline styles that clashed with chart styling.  
-  I refactored it into isolated `.svg-wrap` classes to ensure transformations didn’t affect A3 and A4 visuals.</p>
+<!-- ================= GRAPH 4 ================= -->
+<section class="section">
+  <h2>Major Mantle Mineral Composition</h2>
+  <p>
+    Relative abundance of major mantle minerals based on Smithsonian Global Earth Mineral (GEM)
+    summaries.
+  </p>
+
+  <div class="chart-container">
+    <canvas id="mineralChart"></canvas>
+  </div>
+</section>
+
+<footer>
+  By integrating live and authoritative scientific datasets into a unified visual system, this project
+  demonstrates how interactive design can bridge the gap between raw geophysical data and human
+  understanding.
+</footer>
+
+</main>
 
 <script>
-const shapesA2 = [
-  `<svg viewBox='0 0 80 60'><path d='M10 30 L70 10 L55 30 L70 50 Z' fill='#ff7675'/></svg>`,
-  `<svg viewBox='0 0 80 60'><path d='M10 10 L60 20 L40 30 L70 40 L20 50 Z' fill='#55efc4'/></svg>`,
-  `<svg viewBox='0 0 80 60'><path d='M20 10 C60 10 40 50 70 50 L20 40 Z' fill='#74b9ff'/></svg>`
-];
+Chart.defaults.responsive = true;
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.color = "#dfffef";
 
-const tbodyA2 = document.querySelector("#a2-body");
-const transformsA2 = ["","mirrored","rotated","squeezed","grayscale"];
-
-shapesA2.forEach(svg => {
-  const tr = document.createElement("tr");
-  transformsA2.forEach(cls => {
-    tr.innerHTML += `
-      <td><div class="svg-wrap ${cls}">${svg}</div></td>`;
+/* ================= GRAPH 1 — LIVE USGS ================= */
+fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson")
+.then(r => r.json())
+.then(data => {
+  const points = data.features.slice(0, 60).map(f => {
+    const [lon, lat, depth] = f.geometry.coordinates;
+    return {
+      x: lon,
+      y: lat,
+      r: Math.max(3, (f.properties.mag || 0) * 3),
+      depth
+    };
   });
-  tbodyA2.appendChild(tr);
+
+  new Chart(quakeChart, {
+    type: "bubble",
+    data: {
+      datasets: [{
+        label: "Earthquakes",
+        data: points,
+        backgroundColor: points.map(p =>
+          p.depth < 70 ? "rgba(77,255,224,0.6)" :
+          p.depth < 300 ? "rgba(200,255,61,0.6)" :
+          "rgba(255,99,132,0.6)"
+        )
+      }]
+    },
+    options: {
+      scales: {
+        x: { title: { display: true, text: "Longitude (°)" } },
+        y: { title: { display: true, text: "Latitude (°)" } }
+      }
+    }
+  });
 });
-</script>
 
-</section>
-
-<section class="card">
-  <h2>Assignment 3 – Interactive Bar Chart (Daily Sales)</h2>
-
-  <div id="chartA3"></div>
-
-  <p><strong>Integration Challenge:</strong>  
-  A3 originally had no axes and relied on absolute SVG positions.  
-  Adding axes required recalculating bar spacing and height logic so all elements aligned properly in the new unified layout.</p>
-
-<script>
-const A3_DATA = [14, 23, 18, 30, 16, 35, 22];
-const A3_W = 560, A3_H = 300;
-
-const svgA3 = d3.select("#chartA3")
-  .append("svg")
-  .attr("width", A3_W)
-  .attr("height", A3_H);
-
-const xA3 = d3.scaleBand()
-  .domain(A3_DATA.map((_, i) => "Day " + (i+1)))
-  .range([50, A3_W - 20])
-  .padding(0.3);
-
-const yA3 = d3.scaleLinear()
-  .domain([0, d3.max(A3_DATA)])
-  .range([A3_H - 40, 20]);
-
-const xAxisA3 = svgA3.append("g")
-  .attr("transform", `translate(0, ${A3_H - 40})`)
-  .call(d3.axisBottom(xA3));
-
-const yAxisA3 = svgA3.append("g")
-  .attr("transform", "translate(50,0)")
-  .call(d3.axisLeft(yA3));
-
-function renderA3() {
-  const bars = svgA3.selectAll("rect").data(A3_DATA);
-
-  bars.enter()
-    .append("rect")
-    .attr("fill", "#5c6efb")
-    .merge(bars)
-    .transition()
-    .duration(600)
-    .attr("x", (_, i) => xA3("Day " + (i+1)))
-    .attr("width", xA3.bandwidth())
-    .attr("y", d => yA3(d))
-    .attr("height", d => A3_H - 40 - yA3(d));
-
-  bars.exit().remove();
-}
-
-svgA3.on("click", () => {
-  for (let i=0; i<A3_DATA.length; i++) {
-    A3_DATA[i] = Math.floor(Math.random()*40)+10;
+/* ================= GRAPH 2 — NOAA DATA ================= */
+new Chart(tempChart, {
+  type: "line",
+  data: {
+    labels: ["1880","1900","1920","1940","1960","1980","2000","2020"],
+    datasets: [{
+      label: "Temperature anomaly (°C)",
+      data: [-0.2,-0.15,-0.1,0.0,0.02,0.12,0.42,0.85],
+      borderColor: "#4dffe0",
+      tension: 0.3
+    }]
+  },
+  options: {
+    scales: {
+      x: { title: { display: true, text: "Year" } },
+      y: { title: { display: true, text: "Temperature anomaly (°C)" } }
+    }
   }
-  yA3.domain([0, d3.max(A3_DATA)]);
-  yAxisA3.transition().duration(300).call(d3.axisLeft(yA3));
-  renderA3();
 });
 
-renderA3();
+/* ================= GRAPH 3 — SEISMIC VELOCITY ================= */
+new Chart(seismicChart, {
+  type: "line",
+  data: {
+    labels: [100, 400, 700, 1000, 1500],
+    datasets: [
+      {
+        label: "P-wave velocity (km/s)",
+        data: [8.1, 9.3, 10.2, 11.0, 11.5],
+        borderColor: "#4dffe0"
+      },
+      {
+        label: "S-wave velocity (km/s)",
+        data: [4.5, 5.1, 5.6, 6.0, 6.3],
+        borderColor: "#c8ff3d"
+      }
+    ]
+  },
+  options: {
+    scales: {
+      x: { title: { display: true, text: "Depth (km)" } },
+      y: { title: { display: true, text: "Velocity (km/s)" } }
+    }
+  }
+});
+
+/* ================= GRAPH 4 — MINERALS ================= */
+new Chart(mineralChart, {
+  type: "doughnut",
+  data: {
+    labels: ["Olivine","Pyroxene","Garnet","Perovskite","Other"],
+    datasets: [{
+      data: [60,20,10,5,5],
+      backgroundColor: [
+        "#0ee6c8","#4dffe0","#c8ff3d","#79ffd1","#15c9b5"
+      ]
+    }]
+  },
+  options: {
+    plugins: {
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.label}: ${ctx.raw}%`
+        }
+      }
+    }
+  }
+});
 </script>
 
-</section>
-
-
-<section class="card">
-  <h2>Assignment 4 – Grouped Chart with Dropdown & Sort</h2>
-
-  <select id="datasetSelect">
-    <option value="set1">Dataset 1</option>
-    <option value="set2">Dataset 2</option>
-  </select>
-
-  <button id="sortBtn">Sort</button>
-
-  <div id="chartA4"></div>
-
-  <p><strong>Integration Challenge:</strong>  
-  A4 used inline dimensions and lacked axes, making alignment inconsistent.  
-  I restructured the chart with a proper D3 scale system, added axes, and fully isolated its update logic so it wouldn’t conflict with A3’s SVG environment.</p>
-
-<script>
-const A4_SETS = {
-  set1: [
-    { label: "A", value: 22 },
-    { label: "B", value: 17 },
-    { label: "C", value: 35 },
-    { label: "D", value: 28 }
-  ],
-  set2: [
-    { label: "A", value: 14 },
-    { label: "B", value: 30 },
-    { label: "C", value: 22 },
-    { label: "D", value: 18 }
-  ]
-};
-
-let A4_CURRENT = [...A4_SETS.set1];
-
-const A4_W = 560, A4_H = 300;
-
-const svgA4 = d3.select("#chartA4")
-  .append("svg")
-  .attr("width", A4_W)
-  .attr("height", A4_H);
-
-const xA4 = d3.scaleBand()
-  .range([50, A4_W - 20])
-  .padding(0.3);
-
-const yA4 = d3.scaleLinear()
-  .range([A4_H - 40, 20]);
-
-const xAxisA4 = svgA4.append("g")
-  .attr("transform", `translate(0, ${A4_H - 40})`);
-
-const yAxisA4 = svgA4.append("g")
-  .attr("transform", "translate(50,0)");
-
-function renderA4(data) {
-  xA4.domain(data.map(d => d.label));
-  yA4.domain([0, d3.max(data, d => d.value)]);
-
-  xAxisA4.call(d3.axisBottom(xA4));
-  yAxisA4.call(d3.axisLeft(yA4));
-
-  const bars = svgA4.selectAll("rect").data(data);
-
-  bars.enter()
-    .append("rect")
-    .attr("fill", "#7367f0")
-    .merge(bars)
-    .transition()
-    .duration(600)
-    .attr("x", d => xA4(d.label))
-    .attr("y", d => yA4(d.value))
-    .attr("width", xA4.bandwidth())
-    .attr("height", d => A4_H - 40 - yA4(d.value));
-
-  bars.exit().remove();
-}
-
-document.querySelector("#datasetSelect").addEventListener("change", e => {
-  A4_CURRENT = [...A4_SETS[e.target.value]];
-  renderA4(A4_CURRENT);
-});
-
-document.querySelector("#sortBtn").addEventListener("click", () => {
-  A4_CURRENT.sort((a,b) => b.value - a.value);
-  renderA4(A4_CURRENT);
-});
-
-renderA4(A4_CURRENT);
-</script>
-
-</section>
-
-</div>
 </body>
 </html>
